@@ -123,7 +123,7 @@ func RequestFromReader(r io.Reader) (*Request, error) {
 	for !req.isDone() {
 		n, err := r.Read(buf[bufLen:])
 		if err != nil {
-			return req, nil
+			return nil, err
 		}
 
 		if n == 0 {
